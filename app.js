@@ -171,7 +171,7 @@
     $('tab-mese').classList.toggle('attiva', nome === 'mese');
     if (nome === 'oggi') { $('tab-oggi').setAttribute('aria-current', 'page'); $('tab-mese').removeAttribute('aria-current'); }
     else { $('tab-mese').setAttribute('aria-current', 'page'); $('tab-oggi').removeAttribute('aria-current'); }
-    if (nome === 'oggi') disegnaGiorno(); else disegnaMese(scorriAOggi);
+    if (nome === 'oggi') disegnaGiorno(); else { disegnaAvvisi(); disegnaMese(scorriAOggi); }
     window.scrollTo(0, 0);
     if (nome === 'mese' && scorriAOggi) scorriSuOggi();
   }
@@ -184,6 +184,7 @@
 
   // ---------- vista giornaliera ----------
   function disegnaGiorno() {
+    disegnaAvvisi();
     var d = giorno;
     var st = stato(d);
     var etichetta = cap(d.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
@@ -448,7 +449,10 @@
   function avvisiAttivi() {
     var k = ymd(oggi());
     return (M.avvisi || []).filter(function (a) {
-      return a && a.testo && (!a.da || k >= a.da) && (!a.a || k <= a.a);
+      if (!a || !a.testo || (a.da && k < a.da) || (a.a && k > a.a)) return false;
+      if (!a.soloNelGiorno) return true;
+      var g = ymd(giorno);                                  // giorno che si sta guardando
+      return scheda === 'oggi' && (!a.da || g >= a.da) && (!a.a || g <= a.a);
     });
   }
 

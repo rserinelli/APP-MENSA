@@ -35,11 +35,12 @@ self.MENU = {
   //     titolo: "Cambio menù",
   //     testo: "Questo giovedì: secondo formaggini" },
   // immagine: (facoltativa) un disegno al posto del megafono
+  // soloNelGiorno: true  = si vede solo aprendo quel giorno, non sfogliando gli altri ne' nel mese
   avvisi: [
     { da: "2026-12-22", a: "2026-12-22",
       titolo: "Oggi menù speciale",
       testo: "Tagliatelle al ragù, salsiccia con patate e pandoro. Buone Feste!",
-      immagine: "img/stella-natale.svg" },
+      immagine: "img/stella-natale.svg", soloNelGiorno: true },
   ],
 
   // ---- VARIAZIONI DEL MENU IN DATE PRECISE (valgono solo quel giorno, non si ripetono) ----
