@@ -34,7 +34,12 @@ self.MENU = {
   //   { da: "2026-10-12", a: "2026-10-15",
   //     titolo: "Cambio menù",
   //     testo: "Questo giovedì: secondo formaggini" },
+  // immagine: (facoltativa) un disegno al posto del megafono
   avvisi: [
+    { da: "2026-12-22", a: "2026-12-22",
+      titolo: "Oggi menù speciale",
+      testo: "Tagliatelle al ragù, salsiccia con patate e pandoro. Buone Feste!",
+      immagine: "img/stella-natale.svg" },
   ],
 
   // ---- VARIAZIONI DEL MENU IN DATE PRECISE (valgono solo quel giorno, non si ripetono) ----
@@ -45,8 +50,9 @@ self.MENU = {
   //   - menu di un altro giorno:  { giorno: "2027-01-07", comeIl: "2027-01-08" },
   //     (per invertire due giorni servono due righe, una per ciascun giorno)
   // etichetta e' facoltativa: se manca compare "Menù variato".
+  // immagine e' facoltativa: un piccolo disegno accanto all'etichetta.
   variazioni: [
-    { giorno: "2026-12-22", etichetta: "Menù speciale",
+    { giorno: "2026-12-22", etichetta: "Menù speciale", immagine: "img/stella-natale.svg",
       piatti: { primo: "Tagliatelle al ragù",
                 secondo: "Salsiccia",
                 contorno: "Patate",

@@ -398,6 +398,9 @@ button:focus-visible { outline: 3px solid var(--azzurro); outline-offset: 2px; }
   box-shadow: 0 3px 10px rgba(160, 105, 10, .18);
 }
 .avviso-icona { flex: none; font-size: 28px; line-height: 1.1; }
+.avviso-icona img { display: block; width: 52px; height: 52px; }
+.disegnino { width: 1.35em; height: 1.35em; vertical-align: -.3em; }
+.variato { white-space: nowrap; }
 .avviso-corpo { flex: 1; min-width: 0; }
 .avviso-titolo { font-size: 13px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: #8a5a00; }
 .avviso-testo { margin-top: 3px; font-size: 19px; font-weight: 700; line-height: 1.25; color: var(--inchiostro); overflow-wrap: anywhere; }

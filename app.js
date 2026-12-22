@@ -102,6 +102,10 @@
     return menu;
   }
 
+  function disegnino(src) {
+    return src ? '<img class="disegnino" src="' + esc(src) + '" alt="" onerror="this.remove()"> ' : '';
+  }
+
   // Stato di un giorno: { tipo: 'aperto' | 'chiusura' | 'weekend' | 'fuori', ... }
   function stato(d) {
     if (fuoriPeriodo(d)) return { tipo: 'fuori' };
@@ -110,7 +114,7 @@
     if (d.getDay() === 0 || d.getDay() === 6) return { tipo: 'weekend' };
     var sett = settimanaCiclo(d);
     var v = variazioneDel(d);
-    if (v) return { tipo: 'aperto', settimana: sett, menu: menuVariato(d, v), variato: v.etichetta || 'Menù variato' };
+    if (v) return { tipo: 'aperto', settimana: sett, menu: menuVariato(d, v), variato: v.etichetta || 'Menù variato', disegno: v.immagine || '' };
     return { tipo: 'aperto', settimana: sett, menu: menuPrevisto(d) };
   }
 
@@ -219,7 +223,8 @@
       return;
     }
 
-    $('chip-settimana').textContent = 'Settimana ' + ROMANI[st.settimana - 1] + (st.variato ? ' · ' + st.variato : '');
+    $('chip-settimana').innerHTML = 'Settimana ' + ROMANI[st.settimana - 1] +
+      (st.variato ? ' · <span class="variato">' + disegnino(st.disegno) + esc(st.variato) + '</span>' : '');
     box.innerHTML = PORTATE.map(function (p) {
       var v = dividi(st.menu[p[0]]);
       return '<div class="piatto">' +
@@ -323,7 +328,7 @@
         if (st.tipo === 'aperto' && st.menu) {
           riga += '<td' + classe + attr + '><span class="day-number">' + dd.getDate() + '</span>' + tag +
             '<div class="food-container">' + celleMenu(st.menu) + '</div>' +
-            (st.variato ? '<div class="closed-label">' + esc(st.variato) + '</div>' : '') + '</td>';
+            (st.variato ? '<div class="closed-label">' + disegnino(st.disegno) + esc(st.variato) + '</div>' : '') + '</td>';
         } else {
           riga += '<td' + classe + attr + '><span class="day-number">' + dd.getDate() + '</span>' + tag +
             '<div class="closed-canteen">Mensa chiusa</div>' +
@@ -453,7 +458,7 @@
     box.innerHTML = lista.map(function (a) {
       var per = periodoAvviso(a);
       return '<div class="avviso" role="note">' +
-        '<div class="avviso-icona" aria-hidden="true">📢</div>' +
+        '<div class="avviso-icona" aria-hidden="true">' + (a.immagine ? '<img src="' + esc(a.immagine) + '" alt="">' : '📢') + '</div>' +
         '<div class="avviso-corpo">' +
         '<div class="avviso-titolo">' + esc(a.titolo || 'Avviso dalla scuola') + '</div>' +
         '<div class="avviso-testo">' + esc(a.testo) + '</div>' +
