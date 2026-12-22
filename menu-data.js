@@ -37,6 +37,24 @@ self.MENU = {
   avvisi: [
   ],
 
+  // ---- VARIAZIONI DEL MENU IN DATE PRECISE (valgono solo quel giorno, non si ripetono) ----
+  // Due modi di scriverle, una riga per ogni giorno:
+  //   - piatti diversi:  { giorno: "2026-12-22", etichetta: "Menù speciale",
+  //                        piatti: { primo: "...", secondo: "..." } },
+  //     (i piatti che non scrivi restano quelli previsti per quel giorno)
+  //   - menu di un altro giorno:  { giorno: "2027-01-07", comeIl: "2027-01-08" },
+  //     (per invertire due giorni servono due righe, una per ciascun giorno)
+  // etichetta e' facoltativa: se manca compare "Menù variato".
+  variazioni: [
+    { giorno: "2026-12-22", etichetta: "Menù speciale",
+      piatti: { primo: "Tagliatelle al ragù",
+                secondo: "Salsiccia",
+                contorno: "Patate",
+                dessert: "Pandoro" } },
+    { giorno: "2027-01-07", comeIl: "2027-01-08" },
+    { giorno: "2027-01-08", comeIl: "2027-01-07" },
+  ],
+
   // ---- Immagini del fine settimana (cambiano con la stagione) ----
   // Per ogni immagine puoi scrivere:
   //   - un LINK (come adesso), oppure

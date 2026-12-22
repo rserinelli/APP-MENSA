@@ -82,6 +82,26 @@
     return 'Menù ' + (isInverno(d) ? 'Invernale' : 'Estivo') + ' ' + M.anno;
   }
 
+  // Menu previsto dalla rotazione delle 4 settimane
+  function menuPrevisto(d) {
+    var db = isInverno(d) ? M.menuInvernale : M.menuEstivo;
+    var sett = db[settimanaCiclo(d)];
+    return (sett && sett[d.getDay()]) || null;
+  }
+
+  // Variazione comunicata dalla mensa per una data precisa (blocco "variazioni" di menu-data.js)
+  function variazioneDel(d) {
+    var k = ymd(d);
+    return (M.variazioni || []).filter(function (v) { return v.giorno === k; })[0] || null;
+  }
+
+  function menuVariato(d, v) {
+    var base = (v.comeIl ? menuPrevisto(parse(v.comeIl)) : menuPrevisto(d)) || {};
+    var menu = {};
+    PORTATE.forEach(function (p) { menu[p[0]] = (v.piatti && v.piatti[p[0]]) || base[p[0]] || ''; });
+    return menu;
+  }
+
   // Stato di un giorno: { tipo: 'aperto' | 'chiusura' | 'weekend' | 'fuori', ... }
   function stato(d) {
     if (fuoriPeriodo(d)) return { tipo: 'fuori' };
@@ -89,9 +109,9 @@
     if (c) return { tipo: 'chiusura', chiusura: c };
     if (d.getDay() === 0 || d.getDay() === 6) return { tipo: 'weekend' };
     var sett = settimanaCiclo(d);
-    var db = isInverno(d) ? M.menuInvernale : M.menuEstivo;
-    var menu = db[sett] && db[sett][d.getDay()];
-    return { tipo: 'aperto', settimana: sett, menu: menu || null };
+    var v = variazioneDel(d);
+    if (v) return { tipo: 'aperto', settimana: sett, menu: menuVariato(d, v), variato: v.etichetta || 'Menù variato' };
+    return { tipo: 'aperto', settimana: sett, menu: menuPrevisto(d) };
   }
 
   // "Piatto||Infanzia: Altro" -> { nome, infanzia }
@@ -199,7 +219,7 @@
       return;
     }
 
-    $('chip-settimana').textContent = 'Settimana ' + ROMANI[st.settimana - 1];
+    $('chip-settimana').textContent = 'Settimana ' + ROMANI[st.settimana - 1] + (st.variato ? ' · ' + st.variato : '');
     box.innerHTML = PORTATE.map(function (p) {
       var v = dividi(st.menu[p[0]]);
       return '<div class="piatto">' +
@@ -217,7 +237,7 @@
     var data = cap(d.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
     if (st.tipo === 'chiusura') return '🍽️ ' + data + '\n' + (st.chiusura.testo || 'Mensa chiusa');
     if (st.tipo !== 'aperto' || !st.menu) return '🍽️ ' + data + '\nMensa chiusa';
-    var righe = ['🍽️ Menù di ' + data.toLowerCase() + ' (Settimana ' + ROMANI[st.settimana - 1] + ')'];
+    var righe = ['🍽️ Menù di ' + data.toLowerCase() + ' (Settimana ' + ROMANI[st.settimana - 1] + (st.variato ? ' · ' + st.variato : '') + ')'];
     PORTATE.forEach(function (p) {
       var v = dividi(st.menu[p[0]]);
       if (p[0] === 'pane') return;
@@ -302,7 +322,8 @@
         var attr = ' data-giorno="' + k + '"';
         if (st.tipo === 'aperto' && st.menu) {
           riga += '<td' + classe + attr + '><span class="day-number">' + dd.getDate() + '</span>' + tag +
-            '<div class="food-container">' + celleMenu(st.menu) + '</div></td>';
+            '<div class="food-container">' + celleMenu(st.menu) + '</div>' +
+            (st.variato ? '<div class="closed-label">' + esc(st.variato) + '</div>' : '') + '</td>';
         } else {
           riga += '<td' + classe + attr + '><span class="day-number">' + dd.getDate() + '</span>' + tag +
             '<div class="closed-canteen">Mensa chiusa</div>' +
