@@ -63,8 +63,13 @@
   // Numero della settimana del ciclo (1-4)
   function settimanaCiclo(d) {
     var lunedi = addDays(d, -((d.getDay() + 6) % 7));
-    var passate = Math.floor(giorniTra(INIZIO, lunedi) / 7);
-    return ((((passate + (M.settimanaIniziale - 1)) % 4) + 4) % 4) + 1;
+    // si conta dall'ultima ripartenza gia' avvenuta (o dall'inizio dell'anno)
+    var base = M.inizio, prima = M.settimanaIniziale, k = ymd(lunedi);
+    (M.ripartenze || []).forEach(function (r) {
+      if (r.da <= k && r.da > base) { base = r.da; prima = r.settimana; }
+    });
+    var passate = Math.floor(giorniTra(parse(base), lunedi) / 7);
+    return ((((passate + (prima - 1)) % 4) + 4) % 4) + 1;
   }
 
   // Stagione (per l'immagine del weekend): equinozi e solstizi come nello script originale

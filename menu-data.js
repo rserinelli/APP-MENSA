@@ -16,6 +16,13 @@ self.MENU = {
   // Con 2, il 14 settembre 2026 e' la Settimana II.
   settimanaIniziale: 2,
 
+  // ---- RIPARTENZE della rotazione (per esempio dopo le vacanze) ----
+  // Dal lunedi "da" la rotazione riparte dalla settimana indicata (1-4) e poi
+  // prosegue normalmente. Le settimane precedenti non cambiano.
+  ripartenze: [
+    { da: "2027-01-04", settimana: 1 },   // rientro da Natale: Settimana I, dall'11 gennaio la II
+  ],
+
   // ---- Mesi con il menu INVERNALE (tutti gli altri hanno quello ESTIVO) ----
   // 11 = novembre ... 4 = aprile
   mesiInvernali: [11, 12, 1, 2, 3, 4],

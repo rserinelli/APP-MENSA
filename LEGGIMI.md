@@ -40,6 +40,8 @@ Tutto sta in **un solo file: `menu-data.js`**, scritto in chiaro.
 - Anche il PDF stampabile si aggiorna da solo con questi dati.
 - Chiusure: blocco `chiusure` (date nel formato `2026-12-23`; qui i mesi sono quelli normali, 12 = dicembre).
 - Date di inizio e fine, mesi invernali e settimana di partenza sono in cima al file.
+- Ripartenza della rotazione (per esempio dopo Natale): blocco `ripartenze`, con il lunedì e la settimana da cui si riparte. Le settimane precedenti non cambiano.
+- Menù variato in una data precisa: blocco `variazioni` (vale solo quel giorno, non si ripete).
 
 Per pubblicare la modifica ricarica `menu-data.js` sul sito (su Netlify trascina di nuovo la cartella).
 I genitori vedono il menù aggiornato alla prossima apertura dell'app con connessione.
